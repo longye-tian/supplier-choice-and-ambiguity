@@ -1,0 +1,265 @@
+% PhD workshop slides using Pascal Michaillat's 4:3 Beamer template.
+% The separate title frame is page 0. The eleven content slides are pages 1 to 11.
+\PassOptionsToPackage{pdfpagelabels=false}{hyperref}
+\documentclass[11pt,xcolor={dvipsnames},usepdftitle=false]{beamer}
+\usepackage{presentation}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\talktitle}{Expected-Profit-Maximizing Firms Can Behave as If They Were Ambiguity Averse}
+\newcommand{\presenter}{Longye Tian}
+\hypersetup{pdfpagemode=UseNone,hidelinks,pdfdisplaydoctitle=true,
+  pdftitle={\talktitle},pdfauthor={\presenter},pdfsubject={PhD workshop in economics}}
+\title{Expected-Profit-Maximizing Firms\\Can Behave as If They Were\\Ambiguity Averse}
+% A literal zero for the title, then ordinary decimal page numbers in both PDFs.
+\pdfcatalog{/PageLabels << /Nums [0 << /P (0) >> 1 << /S /D /St 1 >>] >>}
+\setbeamertemplate{footline}{%
+  \hfill{\color{black!55}\small\insertframenumber}\hspace*{5mm}\vskip2mm}
+\author{\presenter}
+\date{PhD Workshop}
+
+\newcommand{\paperref}[4]{\href{https://doi.org/#1}{#2~(\textit{#3},~#4)}}
+\newcommand{\varianRef}{\href{https://people.ischool.berkeley.edu/~hal/Papers/model-of-sales.pdf\#page=5}{Varian~(\textit{AER},~1980)}}
+\newcommand{\kmRef}{\paperref{10.2307/1913707}{Klemperer and Meyer}{ECTA}{1989}}
+\newcommand{\elliottRef}{\paperref{10.1257/aer.20210220}{Elliott et al.}{AER}{2022}}
+\newcommand{\grossmanRef}{\paperref{10.1086/725173}{Grossman et al.}{JPE}{2023}}
+\newcommand{\koudRef}{\paperref{10.1287/mnsc.2015.2249}{Koudstaal et al.}{MS}{2016}}
+\newcommand{\aryalRef}{\paperref{10.1016/j.jeconom.2018.02.001}{Aryal et al.}{JoE}{2018}}
+\newcommand{\beauRef}{\paperref{10.1016/j.jet.2019.07.015}{Beauch\^ene}{JET}{2019}}
+\newcommand{\dixitRef}{\href{https://www.jstor.org/stable/1831401}{Dixit and Stiglitz~(\textit{AER},~1977)}}
+\newcommand{\melitzRef}{\paperref{10.1111/1468-0262.00467}{Melitz}{ECTA}{2003}}
+\newcommand{\deRef}{\href{https://doi.org/10.1002/9781118165904}{Dupuis and Ellis (1997, Proposition~1.4.2)}}
+\newcommand{\sunRef}{\paperref{10.1016/j.jet.2004.10.005}{Sun}{JET}{2006}}
+\newcommand{\rssRef}{\paperref{10.1257/aeri.20220456}{Robson, Samuelson and Steiner}{AERI}{2023}}
+\newcommand{\hansenRef}{\paperref{10.1016/j.jet.2006.06.010}{Hansen and Sargent}{JET}{2007}}
+\newcommand{\strzRef}{\paperref{10.3982/ECTA8155}{Strzalecki}{ECTA}{2011}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\adgRef}{\paperref{10.3982/ECTA15362}{Antr\`as and de Gortari}{ECTA}{2020}}
+\definecolor{SupplierChoice}{HTML}{006D61}
+\newcommand{\distP}{\mathbb{P}}
+\newcommand{\distQ}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Menu}{\mathcal{P}}
+\newcommand{\MC}{\mathrm{MC}}
+\newcommand{\chooseP}{\distP\in\Menu}
+\newcommand{\badQ}{\distQ\ll\distP}
+\newcommand{\ent}{\KL(\distQ\Vert\distP)}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\refs}[1]{\par{\small\color{black!70}#1\par}}
+
+\begin{document}
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\end{frame}
+
+\begin{frame}
+\frametitle{Expected profit and ambiguity aversion}
+\textsb{IO theory.} Many models assume that firms maximize expected profit.
+\refs{\varianRef, \kmRef, \elliottRef}
+\bigskip
+\textsb{Experiment.} In a personal betting task, managers chose known odds 5.9 times out of ten on average. The bet with unknown odds offered a larger prize in seven of those ten choices.
+\refs{\koudRef, Table~4 and footnote~12}
+\bigskip
+These choices are \textsb{consistent with ambiguity aversion}. Some IO models study how it affects bidding and R\&D.
+\refs{\aryalRef, \beauRef}
+\bigskip
+\textsb{With complementary inputs, a firm that knows the odds can choose suppliers as if it were ambiguity averse about input prices.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Dixit--Stiglitz monopolistic competition}
+\textsb{Firms.} Each firm $j\in[0,1]$ sells a distinct variety at a price $P_j>0$.
+\par\bigskip
+\textsb{Consumer.} A representative consumer with an endowment $E>0$ chooses quantities $c_j$ to maximize CES utility.
+\[
+   \max_{c\geq 0}\;
+   \left(\int_0^1 c_j^{\frac{\varepsilon-1}{\varepsilon}}\,dj\right)^{\frac{\varepsilon}{\varepsilon-1}}
+   \quad\text{subject to}\quad
+   \int_0^1 P_j c_j\,dj\leq E .
+\]
+The elasticity of substitution $\varepsilon>1$ measures how easily the consumer switches between varieties.
+\par\bigskip
+\refs{\dixitRef{} and \melitzRef}
+\end{frame}
+
+\begin{frame}
+\frametitle{Demand for one variety}
+The first-order conditions give relative demand for varieties $j$ and $k$.
+\[
+   \frac{c_j}{c_k}=\left(\frac{P_j}{P_k}\right)^{-\varepsilon}.
+\]
+The budget constraint determines demand at each price $P$.
+\[
+   D(P)=A P^{-\varepsilon},
+   \qquad
+   A=\frac{E}{\displaystyle\int_0^1 P_j^{1-\varepsilon}\,dj}.
+\]
+\textsb{Each firm takes $A$ as given.} A single firm's price affects its own sales but has no effect on the aggregate price index.
+\end{frame}
+
+\begin{frame}
+\frametitle{A production network with stochastic input prices}
+\textsb{Production.} Each supplier $i\in[0,1]$ provides a distinct input. The firm combines quantities $v_i$ with elasticity of substitution $\sigma$.
+\[
+   y=\left(\int_0^1 v_i^\rho\,di\right)^{1/\rho},
+   \qquad \rho<0,\qquad \sigma=\frac{1}{1-\rho}\in(0,1).
+\]
+\textsb{Supplier choice.} Before observing prices, the firm chooses a set of suppliers. Each set gives a known distribution $\chooseP$ of positive input prices.
+\[
+   W_i\overset{\mathrm{i.i.d.}}{\sim}\distP,\qquad i\in[0,1].
+\]
+\textsb{After observing prices} $w_i$, the firm chooses input quantities $v_i$ and sets its selling price $P$.
+\par\medskip
+\refs{\adgRef{} and \grossmanRef}
+\end{frame}
+
+\begin{frame}
+\frametitle{The firm maximizes expected profit}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+% The expectation is over all supplier prices induced by the selected set.
+{\centering
+\begin{tikzpicture}[x=1pt,y=1pt,
+  every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\normalsize\setstretch{1.04}},
+  flow/.style={line width=.85pt,-{Stealth[length=5.5pt,width=4.8pt]}}]
+  \path[use as bounding box] (0,0) rectangle (334,34);
+  \node[SupplierChoice] at (41,17) {Choose suppliers\\$\chooseP$};
+  \draw[flow,BlackGray] (86,17) -- (113,17);
+  \node at (163,17) {Observe input\\prices $w_i$};
+  \draw[flow,BlackGray] (213,17) -- (240,17);
+  \node[NavyBlue] at (290,17) {Choose price $P$\\and inputs $v_i$};
+\end{tikzpicture}\par}
+\medskip
+\[
+  \textcolor{SupplierChoice}{\max_{\chooseP}}
+  \;\E_{\distP}\Biggl[
+  \alb{\max_{P>0,\;\{v_i\}}}
+  \;\Bigg\{\;\underbrace{\vphantom{\int_0^1}P\,D(P)}_{\text{Revenue}}
+  \;-\;\underbrace{\int_0^1 W_i v_i\,di}_{\text{Total cost}}\;\Bigg\}
+  \Biggr]
+\]
+\[
+  \text{subject to}\quad
+  \left(\int_0^1 v_i^\rho\,di\right)^{1/\rho}\ge D(P).
+\]
+\par\medskip
+\textsb{For a given selling price $P$, revenue is fixed.}
+The firm maximizes profit by producing $y=D(P)$ at the lowest cost.
+\end{frame}
+
+\begin{frame}
+\frametitle{Cost minimization}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+Fix the selling price $P$. The firm must meet demand $y=D(P)$.
+\[
+ C(y;w)=\min_{\{v_i\}}\int_0^1 w_i v_i\,di
+ \quad\text{subject to}\quad
+ \left(\int_0^1 v_i^\rho\,di\right)^{1/\rho}\ge y.
+\]
+The first-order conditions give relative input demand.
+\[
+  \frac{v_i^*}{v_j^*}=\left(\frac{w_i}{w_j}\right)^{-\sigma}.
+\]
+Substituting into the production constraint gives total cost.
+\[
+  C(y;w)=y\,\underbrace{\left(\int_0^1 w_i^{1-\sigma}\,di\right)^{1/(1-\sigma)}}_{\text{Marginal cost}}.
+\]
+\end{frame}
+
+\begin{frame}
+\frametitle{Aggregation of input prices}
+In our continuum model with i.i.d.\ prices, individual price shocks average out across inputs.
+\[
+ \underbrace{\int_0^1 w_i^{1-\sigma}\,di}_{\text{Average across suppliers}}
+  =\underbrace{\E_{\distP}\!\left[W^{1-\sigma}\right]}_{\text{Expectation under }\distP}
+  \quad\text{almost surely}.
+\]
+Substituting into the cost function gives
+\[
+ \boxed{\displaystyle \MC(\distP)=
+       \left(\E_{\distP}\!\left[W^{1-\sigma}\right]\right)^{1/(1-\sigma)}.}
+\]
+\textsb{The firm knows its marginal cost before it observes individual prices.}
+\par\medskip
+\refs{\sunRef{} and \rssRef}
+\end{frame}
+
+\begin{frame}
+\frametitle{The optimal selling price}
+For a given supplier set, only the selling price $P$ remains to be chosen.
+\[
+ \Pi(\distP)=\alb{\max_{P>0}}\left\{P D(P)-C(D(P);w)\right\}
+            =\alb{\max_{P>0}}\big(P-\MC(\distP)\big)AP^{-\varepsilon}.
+\]
+The optimal price is a constant markup over marginal cost.
+\[
+ P^*(\distP)=\frac{\varepsilon}{\varepsilon-1}\MC(\distP).
+\]
+Substituting the optimal price gives
+\[
+ \Pi(\distP)=B\,\MC(\distP)^{1-\varepsilon},
+ \qquad B=A\frac{(\varepsilon-1)^{\varepsilon-1}}{\varepsilon^\varepsilon}>0.
+\]
+\textsb{Since $\varepsilon>1$, higher marginal cost lowers profit.}
+\par\medskip
+\refs{\dixitRef{} and \melitzRef}
+\end{frame}
+
+\begin{frame}
+\frametitle{Supplier choice}
+For each supplier set, profit is certain, so expected profit equals $\Pi(\distP)$. All sets cost the same to establish.
+\[
+ \textcolor{SupplierChoice}{\max_{\chooseP}}\;\Pi(\distP)=
+ \max_{\chooseP}B\,\MC(\distP)^{1-\varepsilon}.
+\]
+Since $\varepsilon>1$, the same supplier sets solve
+\[
+ \max_{\chooseP}\big\{-\log\MC(\distP)\big\}.
+\]
+Substitute marginal cost and write $\theta=1/(1-\sigma)$ to obtain
+\[
+ \max_{\chooseP}\;\alb{-\theta\log\E_{\distP}
+ \left[\exp\left(\frac{\log W}{\theta}\right)\right]}.
+\]
+\refs{\adgRef{} and \grossmanRef}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Donsker--Varadhan lemma}
+\begin{lemma}
+For a reference distribution $\distP$, a bounded measurable payoff $u$ and $\theta>0$,
+\[
+ \alb{-\theta\log\E_{\distP}\!\left[e^{-u(W)/\theta}\right]}
+ =\min_{\badQ}\left\{\E_{\distQ}[u(W)]+\theta\,\ent\right\}.
+\]
+\end{lemma}
+The relative entropy penalty makes departures from $\distP$ costly.
+\[
+ \ent=\E_{\distQ}\!\left[\log\frac{d\distQ}{d\distP}\right].
+\]
+\textsb{Application.} Set $\alb{u(w)=-\log w}$. The left side is $-\log\MC(\distP)$.
+\par\medskip
+\refs{\deRef{} and \paperref{10.1257/aeri.20220456}{Robson et al.}{AERI}{2023}}
+\end{frame}
+
+\begin{frame}
+\frametitle{Behavioral equivalence in supplier choice}
+\textsb{Proposition.} With complementary inputs, a firm maximizing expected profit chooses suppliers as if it were \textsb{ambiguity averse about input prices}.
+\[
+ \underbrace{\textcolor{SupplierChoice}{\argmax_{\chooseP}}\;\Pi(\distP)}_{\text{Expected profit}}
+ =
+ \underbrace{\textcolor{SupplierChoice}{\argmin_{\chooseP}}\;\max_{\badQ}
+ \left\{\E_{\distQ}[\log W]-\theta\,\ent\right\}}_{\text{Expected log input price adjusted for ambiguity}}
+\]
+For $\theta=1/(1-\sigma)$, the inner maximum equals $\log\MC(\distP)$. Both rules therefore favor suppliers with lower marginal cost.
+\par\medskip
+Under Hansen--Sargent preferences, the firm worries that $\distP$ \textsb{understates the likelihood of high input prices}.
+\par\medskip
+\refs{\hansenRef{} and \strzRef}
+\end{frame}
+\end{document}
